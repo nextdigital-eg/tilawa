@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>التحقق من الشهادة — دولة التلاوة</title>
+<meta name="description" content="التحقق الرسمي من شهادات وكراسات أكاديمية تحفيظ القرآن الكريم — دولة التلاوة.">
+<meta name="theme-color" content="#0C2A18">
+<meta property="og:type" content="website">
+<meta property="og:title" content="التحقق من الشهادة — دولة التلاوة">
+<meta property="og:description" content="أدخل رقم الشهادة أو امسح الـQR للتأكد من صحتها وارتباطها بالمركز.">
+<meta property="og:image" content="logo-320.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@700&display=swap" rel="stylesheet">
+<link rel="icon" href="logo-320.png">
+<link rel="apple-touch-icon" href="logo-320.png">
+<style>
+
+:root{
+  --cream:#FAF3E0; --cream-2:#F5EBD5; --paper:#FFFDF7;
+  --gold:#B78B37; --gold-l:#C9A867; --gold-soft:rgba(183,139,55,.35);
+  --green:#0C2A18; --green-2:#12402A; --ink:#241E12; --muted:#6E6450;
+  --ok:#12603C; --warn:#8A5A18; --bad:#8A3B2E;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'Amiri', 'Times New Roman', serif;
+  font-size:17px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+  min-height:100vh;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%239d8f6a' stroke-width='1' opacity='0.07'%3E%3Cpath d='M32 10 L38 26 L54 32 L38 38 L32 54 L26 38 L10 32 L26 26 Z'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:64px 64px;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(120% 60% at 50% -10%, rgba(255,255,255,.85), rgba(255,255,255,0) 60%);
+}
+.wrap{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:22px 18px 48px}
+
+/* ---------- header ---------- */
+.brand{text-align:center;padding:10px 0 18px}
+.brand img{width:88px;height:88px;display:block;margin:0 auto 10px;filter:drop-shadow(0 6px 14px rgba(12,42,24,.18))}
+.brand .acad{font-family:'Amiri';font-weight:700;font-size:20px;color:var(--green);letter-spacing:.2px;line-height:1.4}
+.brand .dawla{font-family:'Cairo',sans-serif;font-size:12px;color:var(--gold);letter-spacing:3.5px;margin-top:4px}
+.rule{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 0}
+.rule i{display:block;height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--gold-l))}
+.rule i+i{background:linear-gradient(270deg,transparent,var(--gold-l))}
+.rule b{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);display:block}
+
+/* ---------- search ---------- */
+.search{
+  margin-top:20px;background:var(--paper);border:1px solid var(--gold-soft);border-radius:18px;
+  padding:18px 16px 16px;box-shadow:0 14px 34px -26px rgba(12,42,24,.5);
+}
+.search h1{font-family:'Cairo',sans-serif;font-size:14px;color:var(--green);margin:0 0 10px;letter-spacing:.2px;font-weight:700}
+.search p.hint{margin:0 0 14px;font-size:15px;color:var(--muted);line-height:1.6}
+form{display:flex;gap:8px}
+input[type=text]{
+  flex:1;min-width:0;font-family:'Cairo',sans-serif;font-size:17px;letter-spacing:.6px;
+  direction:ltr;text-align:left;padding:14px 14px;border:1.5px solid var(--gold-soft);border-radius:12px;
+  background:#fff;color:var(--green);outline:none;
+}
+input[type=text]::placeholder{color:#b3a88e;letter-spacing:.4px}
+input[type=text]:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(183,139,55,.15)}
+button{
+  font-family:'Cairo',sans-serif;font-size:15px;padding:0 20px;border:0;border-radius:12px;
+  background:linear-gradient(180deg,var(--green-2),var(--green));color:#F7EFDA;cursor:pointer;
+  box-shadow:0 10px 20px -14px rgba(12,42,24,.9);
+}
+button:active{transform:translateY(1px)}
+.code{font-family:'Cairo',sans-serif;direction:ltr;unicode-bidi:isolate;white-space:nowrap;letter-spacing:.5px;color:#6E6450}
+.formnote{margin:12px 0 0;font-size:13.5px;color:var(--muted);line-height:1.6;font-family:'Cairo',sans-serif;font-weight:700;opacity:.75}
+
+/* ---------- result card ---------- */
+#result{margin-top:22px}
+.card{
+  position:relative;background:linear-gradient(180deg,#FFFDF7 0%,#FBF4E3 100%);
+  border-radius:20px;padding:26px 20px 22px;
+  box-shadow:0 22px 48px -30px rgba(12,42,24,.55), 0 2px 0 rgba(255,255,255,.7) inset;
+  animation:rise .38s ease-out both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card::before{
+  content:"";position:absolute;inset:9px;border:1px solid var(--gold-soft);border-radius:13px;pointer-events:none;
+}
+.card::after{
+  content:"";position:absolute;inset:14px;border:1px solid rgba(201,168,103,.28);border-radius:10px;pointer-events:none;
+}
+.card>*{position:relative;z-index:1}
+
+.pill{
+  display:inline-flex;align-items:center;gap:7px;font-family:'Cairo',sans-serif;font-size:13px;
+  padding:7px 13px;border-radius:999px;letter-spacing:.2px;margin:0 auto 16px;
+}
+.pill svg{width:15px;height:15px;flex:0 0 auto}
+.pill.ok{background:rgba(18,96,60,.10);color:var(--ok);border:1px solid rgba(18,96,60,.28)}
+.pill.warn{background:rgba(138,90,24,.10);color:var(--warn);border:1px solid rgba(138,90,24,.3)}
+.pill.bad{background:rgba(138,59,46,.09);color:var(--bad);border:1px solid rgba(138,59,46,.28)}
+.centerline{text-align:center}
+
+.ctitle{text-align:center;margin:0}
+.ctitle .t1{font-family:'Amiri';font-weight:700;font-size:32px;color:var(--green);line-height:1.35;display:block}
+.ctitle .t2{font-family:'Cairo',sans-serif;font-size:11.5px;letter-spacing:2.6px;color:var(--gold);margin-top:6px;display:block}
+.ornament{display:flex;align-items:center;justify-content:center;gap:9px;margin:14px 0 18px}
+.ornament i{height:1px;width:52px;background:linear-gradient(90deg,transparent,var(--gold-l))}
+.ornament i:last-child{background:linear-gradient(270deg,transparent,var(--gold-l))}
+.ornament b{width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+
+.student{text-align:center;font-family:'Amiri';font-weight:700;font-size:27px;color:#101C14;line-height:1.5;margin:0}
+.statement{text-align:center;font-size:17px;color:#4B4432;line-height:1.9;margin:8px auto 0;max-width:30em}
+
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:22px 0 0;background:var(--gold-soft);border:1px solid var(--gold-soft);border-radius:12px;overflow:hidden}
+.fields .f{background:rgba(255,253,247,.92);padding:11px 13px}
+.fields .f.wide{grid-column:1 / -1}
+.fields dt{font-family:'Cairo',sans-serif;font-size:11.5px;letter-spacing:.6px;color:var(--muted);margin:0 0 3px}
+.fields dd{margin:0;font-size:17.5px;color:#1B2318;line-height:1.55}
+.fields dd.num{font-family:'Cairo',sans-serif;font-size:15px;letter-spacing:1.1px;direction:ltr;text-align:right;color:var(--green)}
+.fields dd .sub{display:block;font-family:'Cairo',sans-serif;font-size:11.5px;color:var(--muted);letter-spacing:.4px;margin-top:2px;direction:ltr;text-align:right}
+
+.sealrow{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:16px;border-top:1px dashed rgba(183,139,55,.4)}
+.seal{width:66px;height:66px;flex:0 0 auto;opacity:.95}
+.sealrow .txt{font-family:'Cairo',sans-serif;font-size:12px;color:var(--muted);line-height:1.8}
+.sealrow .txt b{color:var(--green);display:block;font-size:12.5px;margin-bottom:1px}
+.verified-at{font-size:11.5px;color:#8d8367;margin-top:2px;display:block;direction:ltr;text-align:right}
+
+.empty{text-align:center;padding:8px 4px 4px}
+.empty .big{font-family:'Amiri';font-weight:700;font-size:23px;color:var(--green);margin:0 0 8px}
+.empty p{font-size:16px;color:var(--muted);margin:0 auto;max-width:28em;line-height:1.9}
+.tips{margin:18px 0 0;padding:14px 16px;background:rgba(255,253,247,.8);border:1px solid var(--gold-soft);border-radius:12px;text-align:right}
+.tips h3{font-family:'Cairo',sans-serif;font-size:12px;color:var(--gold);letter-spacing:.6px;margin:0 0 6px}
+.tips ul{margin:0;padding:0 18px 0 0;font-size:15px;color:#4B4432;line-height:1.9}
+
+footer{margin-top:26px;text-align:center;font-family:'Cairo',sans-serif;font-size:11.5px;color:#8d8367;line-height:1.9}
+footer .mark{display:inline-flex;align-items:center;gap:6px;color:var(--green);font-size:12px}
+footer .mark svg{width:13px;height:13px}
+
+@media (max-width:430px){
+  .wrap{padding:16px 14px 40px}
+  .brand img{width:74px;height:74px}
+  .brand .acad{font-size:18px}
+  .card{padding:22px 14px 18px;border-radius:17px}
+  .ctitle .t1{font-size:27px}
+  .student{font-size:23px}
+  .statement{font-size:16px}
+  .fields{grid-template-columns:1fr}
+  .fields .f{padding:10px 12px}
+}
+@media (prefers-reduced-motion:reduce){.card{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="brand">
+    <img src="logo-320.png" alt="شعار دولة التلاوة">
+    <div class="acad">أكاديمية تحفيظ القرآن الكريم</div>
+    <div class="dawla">دولة التلاوة</div>
+    <div class="rule"><i></i><b></b><i></i></div>
+  </header>
+
+  <section class="search">
+    <h1>التحقق من شهادة أو كراسة</h1>
+    <p class="hint">اكتب رقم الشهادة المطبوع عليها، أو امسح رمز الـQR الموجود على الشهادة أو غلاف الكراسة.</p>
+    <form id="f" autocomplete="off">
+      <input id="q" type="text" inputmode="latin" spellcheck="false" autocapitalize="characters"
+             placeholder="ALX-014-C-0001" aria-label="رقم الشهادة">
+      <button type="submit">تحقّق</button>
+    </form>
+    <p class="formnote">الرقم بيبدأ بكود المركز.<br>شهادة: <span class="code" dir="ltr">ALX-014-C-0001</span><br>كراسة: <span class="code" dir="ltr">ALX-014-NB-0001</span></p>
+  </section>
+
+  <div id="result" aria-live="polite"></div>
+
+  <footer>
+    <div class="mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      هذه الصفحة هي المرجع الرسمي للتحقق
+    </div>
+    أي شهادة أو كراسة لا يظهر رقمها هنا فهي غير صادرة عن الأكاديمية.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var REG = null, REG_ERR = null;
+  var $ = function(s){ return document.querySelector(s); };
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function norm(s){ return String(s||'').toUpperCase().replace(/[\s\u200f\u200e]/g,''); }
+  function key(s){ return norm(s).replace(/[^A-Z0-9]/g,''); }
+
+  function fmtDate(iso){
+    if(!iso) return '';
+    var p = String(iso).split('-');
+    if(p.length !== 3) return esc(iso);
+    var d = new Date(Date.UTC(+p[0], +p[1]-1, +p[2]));
+    var ar = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    return d.getUTCDate() + ' ' + ar[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+  }
+
+  function lookup(raw){
+    if(!REG) return null;
+    var k = key(raw);
+    var lists = [REG.certificates || [], REG.notebooks || []];
+    for(var i=0;i<lists.length;i++){
+      for(var j=0;j<lists[i].length;j++){
+        if(key(lists[i][j].id) === k) return lists[i][j];
+      }
+    }
+    return null;
+  }
+  function center(code){
+    if(!REG || !REG.centers) return null;
+    return REG.centers[code] || null;
+  }
+
+  function pill(kind, label, icon){
+    return '<div class="centerline"><span class="pill '+kind+'">'+icon+'<span>'+label+'</span></span></div>';
+  }
+  var I_OK  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+  var I_BAD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+  var I_WARN= '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 8v5M12 16.5v.5"/><path d="M10.3 3.9L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>';
+
+  var SEAL = '<svg class="seal" viewBox="0 0 100 100" aria-hidden="true">'
+    + '<circle cx="50" cy="50" r="46" fill="none" stroke="#B78B37" stroke-width="1.6"/>'
+    + '<circle cx="50" cy="50" r="39.5" fill="none" stroke="#BC9450" stroke-width="1.1"/>'
+    + '<circle cx="50" cy="50" r="35.5" fill="rgba(12,42,24,.045)" stroke="#B09A6C" stroke-width=".9"/>'
+    + '<path d="M39.5 50.5l7.2 7.4 14.2-16" fill="none" stroke="#0C2A18" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'
+    + '<text x="50" y="70.5" text-anchor="middle" font-family="Cairo,sans-serif" font-size="8.6" fill="#0C2A18" letter-spacing=".2">موثّقة</text>'
+    + '<text x="50" y="79.5" text-anchor="middle" font-family="Cairo,sans-serif" font-size="5.6" fill="#8d7c52" letter-spacing=".5">دولة التلاوة</text>'
+    + '</svg>';
+
+  function field(label, value, cls, sub){
+    if(!value) return '';
+    var isNum = (cls||'').indexOf('num') > -1;
+    return '<div class="f '+(cls||'')+'"><dt>'+esc(label)+'</dt><dd class="'+(isNum?'num':'')+'">'
+      + esc(value) + (sub ? '<span class="sub">'+esc(sub)+'</span>' : '') + '</dd></div>';
+  }
+
+  function renderCertificate(rec){
+    var c = center(rec.center);
+    var revoked = (rec.status === 'revoked');
+    var h = '<div class="card">';
+    h += revoked ? pill('warn','شهادة ملغاة','') : pill('ok','شهادة موثّقة ومعتمدة', I_OK);
+    h += '<h2 class="ctitle"><span class="t1">شهادة تقدير</span><span class="t2">CERTIFICATE OF MEMORIZATION</span></h2>';
+    h += '<div class="ornament"><i></i><b></b><i></i></div>';
+    h += '<p class="student">'+esc(rec.student || '—')+'</p>';
+    h += '<p class="statement">'+(rec.statement ? esc(rec.statement) : 'تُمنح هذه الشهادة تقديرًا لإتمامه حفظ كتاب الله، واجتيازه اختبار التسميع.')+'</p>';
+    h += '<dl class="fields">';
+    h += field('المركز', c ? c.name : rec.center, 'wide', rec.center);
+    h += field('حفظ', rec.program);
+    h += field('التقدير', rec.grade);
+    h += field('الفصل', rec.term);
+    h += field('تاريخ الإتمام', fmtDate(rec.date));
+    h += field('رقم الشهادة', rec.id, 'wide num');
+    h += '</dl>';
+    h += '<div class="sealrow">'+SEAL
+      + '<div class="txt"><b>'+(revoked ? 'سُحبت هذه الشهادة من السجل' : 'تم التحقق من السجل الرسمي')+'</b>'
+      + 'رقم التحقق: <span dir="ltr" style="font-family:Cairo,sans-serif">'+esc(rec.id)+'</span>'
+      + (rec.issued ? '<span class="verified-at">صادرة من المنصة · '+esc(rec.issued)+'</span>' : '')
+      + '</div></div>';
+    h += '</div>';
+    return h;
+  }
+
+  function renderNotebook(rec){
+    var c = center(rec.center);
+    var h = '<div class="card">';
+    h += pill('ok','كراسة مسجّلة في السجل', I_OK);
+    h += '<h2 class="ctitle"><span class="t1">كراسة تحفيظ</span><span class="t2">MEMORIZATION WORKBOOK</span></h2>';
+    h += '<div class="ornament"><i></i><b></b><i></i></div>';
+    h += '<p class="statement">كراسة صادرة من المنصة ومسجّلة برقمها التسلسلي تحت المركز.</p>';
+    h += '<dl class="fields">';
+    h += field('المركز', c ? c.name : rec.center, 'wide', rec.center);
+    h += field('المستوى', rec.level);
+    h += field('الفصل', rec.term);
+    h += field('تاريخ الإصدار', fmtDate(rec.date));
+    h += field('الكمية في الدفعة', rec.batch_size ? String(rec.batch_size) : '');
+    h += field('الرقم التسلسلي', rec.id, 'wide num');
+    h += '</dl>';
+    h += '<div class="sealrow">'+SEAL
+      + '<div class="txt"><b>كراسة أصلية من المنصة</b>'
+      + 'رقم التحقق: <span dir="ltr" style="font-family:Cairo,sans-serif">'+esc(rec.id)+'</span></div></div>';
+    h += '</div>';
+    return h;
+  }
+
+  function renderEmpty(q){
+    var h = '<div class="card"><div class="empty">';
+    h += pill('bad','لا توجد شهادة بهذا الرقم', I_BAD);
+    h += '<p class="big">الرقم <span dir="ltr" style="font-family:Cairo,sans-serif;font-size:19px;color:#8A3B2E">'+esc(q)+'</span> غير موجود في السجل</p>';
+    h += '<p>لو الرقم مطبوع على ورقة عندك، فالورقة دي مش صادرة من الأكاديمية. راجع المركز اللي أخدت منه الشهادة.</p>';
+    h += '<div class="tips"><h3>قبل ما تحكم</h3><ul>'
+       + '<li>اتأكد إنك كتبت الرقم كامل زي ما هو مطبوع، بحروف إنجليزي.</li>'
+       + '<li>الشهادة تبدأ بـ <span dir="ltr">-C-</span> والكراسة تبدأ بـ <span dir="ltr">-NB-</span>.</li>'
+       + '<li>لو الرقم صح ومش ظاهر، كلّم المركز — ممكن الشهادة تكون ملغاة أو لسه ما اترفعتش للسجل.</li>'
+       + '</ul></div>';
+    h += '</div></div>';
+    return h;
+  }
+
+  function renderIntro(){
+    var h = '<div class="card"><div class="empty">';
+    h += pill('ok','جاهز للتحقق', I_OK);
+    h += '<p class="big">امسح الـQR أو اكتب الرقم</p>';
+    h += '<p>كل شهادة وكراسة صادرة من المنصة ليها رقم فريد مرتبط بمركز معيّن. اكتب الرقم فوق وشوف بياناتها من السجل الرسمي في ثانية.</p>';
+    h += '<div class="tips"><h3>إيه اللي بتشوفه هنا</h3><ul>'
+       + '<li>المركز اللي أصدر الشهادة وكوده.</li>'
+       + '<li>اسم الطالب، وإيه اللي حفظه، والتقدير، والتاريخ.</li>'
+       + '<li>حالة الشهادة: سارية أو ملغاة.</li>'
+       + '</ul></div>';
+    h += '</div></div>';
+    return h;
+  }
+
+  function renderError(msg){
+    var h = '<div class="card"><div class="empty">';
+    h += pill('warn','تعذّر تحميل السجل', I_WARN);
+    h += '<p class="big">مش قادر أوصل للسجل دلوقتي</p>';
+    h += '<p>'+esc(msg)+' جرّب تحديث الصفحة بعد شوية.</p>';
+    h += '</div></div>';
+    return h;
+  }
+
+  function show(raw){
+    var box = $('#result');
+    var q = norm(raw).trim();
+    if(!q){ box.innerHTML = renderIntro(); return; }
+    if(REG_ERR){ box.innerHTML = renderError(REG_ERR); return; }
+    var rec = lookup(q);
+    if(!rec){ box.innerHTML = renderEmpty(q); return; }
+    if(rec.status === 'revoked' && rec.id.indexOf('-NB-') === -1){ box.innerHTML = renderCertificate(rec); return; }
+    if(rec.id.indexOf('-NB-') > -1){ box.innerHTML = renderNotebook(rec); return; }
+    box.innerHTML = renderCertificate(rec);
+  }
+
+  function fromUrl(){
+    var p = new URLSearchParams(location.search);
+    return p.get('id') || p.get('c') || p.get('v') || p.get('n') || '';
+  }
+
+  var initial = fromUrl();
+  if(initial){ $('#q').value = norm(initial); }
+  show(initial);
+
+  $('#f').addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = $('#q').value;
+    var u = new URL(location.href);
+    if(norm(v)){ u.searchParams.set('id', norm(v)); } else { u.searchParams.delete('id'); }
+    history.replaceState(null, '', u.pathname + (norm(v) ? '?id=' + encodeURIComponent(norm(v)) : ''));
+    show(v);
+  });
+
+  fetch('registry.json', {cache:'no-cache'})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function(j){ REG = j; show(fromUrl()); })
+    .catch(function(err){
+      REG_ERR = 'الخطأ: ' + (err && err.message ? err.message : 'غير معروف') + '.';
+      if(fromUrl()) show(fromUrl());
+    });
+})();
+</script>
+</body>
+</html>
